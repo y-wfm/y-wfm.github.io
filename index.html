@@ -36,8 +36,8 @@
     .button.primary:hover { background: var(--accent-dark); }
     .button:disabled { cursor: wait; opacity: .7; }
     .button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 3px solid rgb(156 145 255 / 35%); outline-offset: 2px; }
-    .edit-title { width: 34px; min-height: 34px; padding: 0; border-radius: 50%; }
-    .edit-title svg { width: 16px; height: 16px; }
+    .config-button { width: 36px; min-height: 36px; padding: 0; border-radius: 50%; }
+    .config-button svg { width: 18px; height: 18px; }
     .panel { padding: 24px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); box-shadow: var(--shadow); }
     .stats { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
     .stats h2 { margin: 0; font-size: 1.15rem; }
@@ -58,16 +58,26 @@
     .saved-answer { margin: 14px 0 0; padding: 13px 15px; border-radius: 9px; color: #b7edce; background: #20372c; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
     .answer-image { display: block; max-width: 100%; max-height: 420px; margin-top: 14px; border: 1px solid var(--line); border-radius: 10px; object-fit: contain; background: #151a25; }
     .image-input { width: 100%; padding: 10px; border: 1px dashed #68728a; border-radius: 9px; color: var(--ink); background: #151a25; }
+    .task-navigation { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 16px; }
+    .task-position { color: var(--muted); font-size: .9rem; }
     .add-task { margin-top: 22px; padding-top: 22px; border-top: 1px solid var(--line); }
     .add-task h3 { margin: 0 0 13px; font-size: 1rem; }
     .add-row { display: flex; gap: 10px; }
-    .add-row input, .add-row select { min-height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 9px; color: var(--ink); background: #151a25; }
+    .add-row input, .add-row select, .settings-field input, .settings-field select { min-height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 9px; color: var(--ink); background: #151a25; }
     .add-row input { flex: 1; min-width: 0; }
     .add-row select { min-width: 140px; }
     .empty { padding: 36px 16px; color: var(--muted); text-align: center; }
     .empty strong { display: block; margin-bottom: 5px; color: var(--ink); }
     .notice { min-height: 1.3em; margin: 12px 0 0; color: var(--muted); font-size: .85rem; }
     .notice.error { color: #ff9188; }
+    dialog { width: min(440px, calc(100% - 32px)); padding: 24px; border: 1px solid var(--line); border-radius: 16px; color: var(--ink); background: var(--surface); box-shadow: var(--shadow); }
+    dialog::backdrop { background: rgb(0 0 0 / 65%); }
+    .settings-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+    .settings-header h2 { margin: 0; font-size: 1.25rem; }
+    .settings-field { display: grid; gap: 8px; margin-bottom: 16px; }
+    .settings-field label { font-size: .9rem; font-weight: 650; }
+    .settings-field input, .settings-field select { width: 100%; }
+    .dialog-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 22px; }
     .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; clip-path: inset(50%); }
     @media (max-width: 680px) {
       .shell { padding-top: 30px; }
@@ -83,6 +93,7 @@
       .task-top { flex-direction: column-reverse; gap: 8px; }
       .answer-row { align-items: flex-start; flex-direction: column; }
       .answer-row .button { width: 100%; }
+      .task-navigation .button { padding: 0 10px; }
     }
   </style>
 </head>
@@ -92,7 +103,7 @@
       <div>
         <div class="title-row">
           <h1 id="app-title">My Tasks</h1>
-          <button class="button edit-title" id="edit-title-button" type="button" aria-label="Edit page title" title="Edit page title">
+          <button class="button config-button" id="config-button" type="button" aria-label="Open global configuration" title="Global configuration">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="12" cy="12" r="3"></circle>
               <path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-1.42 1.42-.06-.06a1.7 1.7 0 0 0-1.88-.34 1.7 1.7 0 0 0-1.03 1.56V20h-2v-.48a1.7 1.7 0 0 0-1.03-1.56 1.7 1.7 0 0 0-1.88.34l-.06.06-1.42-1.42.06-.06A1.7 1.7 0 0 0 9.32 15a1.7 1.7 0 0 0-1.56-1.03H7.28v-2h.48A1.7 1.7 0 0 0 9.32 10.94a1.7 1.7 0 0 0-.34-1.88l-.06-.06 1.42-1.42.06.06A1.7 1.7 0 0 0 12.28 7a1.7 1.7 0 0 0 1.03-1.56V5h2v.48A1.7 1.7 0 0 0 16.34 7a1.7 1.7 0 0 0 1.88-.34l.06-.06 1.42 1.42-.06.06A1.7 1.7 0 0 0 19.32 10a1.7 1.7 0 0 0 1.56 1.03h.48v2h-.48A1.7 1.7 0 0 0 19.4 15Z"></path>
@@ -117,6 +128,11 @@
         <div class="meter" role="progressbar" aria-label="Task completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-meter"><span id="progress-fill"></span></div>
       </div>
       <div class="tasks" id="task-list"></div>
+      <div class="task-navigation" id="task-navigation" hidden>
+        <button class="button" id="previous-task" type="button">Previous</button>
+        <span class="task-position" id="task-position" aria-live="polite"></span>
+        <button class="button" id="next-task" type="button">Next</button>
+      </div>
       <form class="add-task" id="add-form">
         <h3>Add a task</h3>
         <div class="add-row">
@@ -134,6 +150,30 @@
     </section>
   </main>
 
+  <dialog id="settings-dialog" aria-labelledby="settings-heading">
+    <form id="settings-form">
+      <div class="settings-header">
+        <h2 id="settings-heading">Global configuration</h2>
+        <button class="button" id="close-settings" type="button" aria-label="Close settings">✕</button>
+      </div>
+      <div class="settings-field">
+        <label for="settings-title">Page title</label>
+        <input id="settings-title" name="title" maxlength="100" required>
+      </div>
+      <div class="settings-field">
+        <label for="display-mode">Task display</label>
+        <select id="display-mode" name="displayMode">
+          <option value="all">Show all tasks</option>
+          <option value="one">Show one task at a time</option>
+        </select>
+      </div>
+      <div class="dialog-actions">
+        <button class="button" id="cancel-settings" type="button">Cancel</button>
+        <button class="button primary" type="submit">Save settings</button>
+      </div>
+    </form>
+  </dialog>
+
   <script>
     (() => {
       'use strict';
@@ -145,7 +185,11 @@
       const fill = document.getElementById('progress-fill');
       const notice = document.getElementById('notice');
       const fileInput = document.getElementById('file-input');
+      const settingsDialog = document.getElementById('settings-dialog');
+      const taskNavigation = document.getElementById('task-navigation');
       let title = DEFAULT_TITLE;
+      let displayMode = 'all';
+      let currentTaskIndex = 0;
       let tasks = [];
 
       function makeId() {
@@ -185,7 +229,7 @@
 
       function persist() {
         try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify({ version: 1, title, tasks }));
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({ version: 1, title, displayMode, currentTaskIndex, tasks }));
           return true;
         } catch (error) {
           showNotice('Could not save in this browser because the data is too large. Use Save JSON to keep a backup.', true);
@@ -313,8 +357,19 @@
           message.textContent = 'Add a task above, or load a task list from a JSON file.';
           empty.append(strong, message);
           list.append(empty);
+          taskNavigation.hidden = true;
         } else {
-          tasks.forEach(task => list.append(createTaskCard(task)));
+          if (displayMode === 'one') {
+            currentTaskIndex = Math.max(0, Math.min(currentTaskIndex, tasks.length - 1));
+            list.append(createTaskCard(tasks[currentTaskIndex]));
+            taskNavigation.hidden = false;
+            document.getElementById('task-position').textContent = `Task ${currentTaskIndex + 1} of ${tasks.length}`;
+            document.getElementById('previous-task').disabled = currentTaskIndex === 0;
+            document.getElementById('next-task').disabled = currentTaskIndex === tasks.length - 1;
+          } else {
+            tasks.forEach(task => list.append(createTaskCard(task)));
+            taskNavigation.hidden = true;
+          }
         }
         const completed = tasks.filter(task => task.completed).length;
         const percentage = tasks.length ? Math.round(completed / tasks.length * 100) : 0;
@@ -323,17 +378,50 @@
         fill.style.width = `${percentage}%`;
       }
 
-      document.getElementById('edit-title-button').addEventListener('click', () => {
-        const newTitle = window.prompt('Enter a page title (up to 100 characters):', title);
-        if (newTitle === null) return;
-        const trimmedTitle = newTitle.trim();
-        if (!trimmedTitle) {
-          showNotice('Title cannot be empty.', true);
+      document.getElementById('config-button').addEventListener('click', () => {
+        document.getElementById('settings-title').value = title;
+        document.getElementById('display-mode').value = displayMode;
+        settingsDialog.showModal();
+        document.getElementById('settings-title').focus();
+      });
+
+      document.getElementById('settings-form').addEventListener('submit', event => {
+        event.preventDefault();
+        const newTitle = document.getElementById('settings-title').value.trim();
+        if (!newTitle) {
+          document.getElementById('settings-title').setCustomValidity('Title cannot be empty.');
+          document.getElementById('settings-title').reportValidity();
           return;
         }
-        setTitle(trimmedTitle);
+        document.getElementById('settings-title').setCustomValidity('');
+        setTitle(newTitle);
+        displayMode = document.getElementById('display-mode').value;
         persist();
-        showNotice('Title updated. Use Save JSON to download a copy of your tasks and title.');
+        render();
+        settingsDialog.close();
+        showNotice('Global configuration saved.');
+      });
+
+      document.getElementById('close-settings').addEventListener('click', () => settingsDialog.close());
+      document.getElementById('cancel-settings').addEventListener('click', () => settingsDialog.close());
+      settingsDialog.addEventListener('click', event => {
+        if (event.target === settingsDialog) settingsDialog.close();
+      });
+
+      document.getElementById('previous-task').addEventListener('click', () => {
+        if (currentTaskIndex > 0) {
+          currentTaskIndex--;
+          persist();
+          render();
+        }
+      });
+
+      document.getElementById('next-task').addEventListener('click', () => {
+        if (currentTaskIndex < tasks.length - 1) {
+          currentTaskIndex++;
+          persist();
+          render();
+        }
       });
 
       document.getElementById('add-form').addEventListener('submit', event => {
@@ -343,6 +431,7 @@
         const question = input.value.trim();
         if (!question) return;
         tasks.push({ id: makeId(), type, question, answer: '', completed: false });
+        if (displayMode === 'one') currentTaskIndex = tasks.length - 1;
         input.value = '';
         persist();
         render();
@@ -372,6 +461,7 @@
           const parsed = JSON.parse(await file.text());
           const incoming = normalizeTasks(parsed && parsed.tasks);
           tasks = incoming;
+          currentTaskIndex = 0;
           setTitle(parsed && parsed.title);
           persist();
           render();
@@ -389,6 +479,8 @@
           const savedState = JSON.parse(stored);
           tasks = normalizeTasks(savedState.tasks);
           setTitle(savedState.title);
+          displayMode = savedState.displayMode === 'one' ? 'one' : 'all';
+          currentTaskIndex = Number.isInteger(savedState.currentTaskIndex) ? savedState.currentTaskIndex : 0;
         }
       } catch (error) {
         tasks = [];
