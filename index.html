@@ -26,6 +26,7 @@
     button { cursor: pointer; }
     .shell { width: min(940px, calc(100% - 32px)); margin: 0 auto; padding: 48px 0 72px; }
     header { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; margin-bottom: 30px; }
+    .title-row { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
     h1 { margin: 0; font-size: clamp(2rem, 5vw, 3rem); letter-spacing: -.045em; }
     .intro { max-width: 520px; margin: 10px 0 0; color: var(--muted); line-height: 1.6; }
     .toolbar { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -35,6 +36,7 @@
     .button.primary:hover { background: var(--accent-dark); }
     .button:disabled { cursor: wait; opacity: .7; }
     .button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 3px solid rgb(156 145 255 / 35%); outline-offset: 2px; }
+    .edit-title { min-height: 34px; padding: 0 11px; font-size: .82rem; }
     .panel { padding: 24px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); box-shadow: var(--shadow); }
     .stats { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
     .stats h2 { margin: 0; font-size: 1.15rem; }
@@ -87,7 +89,10 @@
   <main class="shell">
     <header>
       <div>
-        <h1 id="app-title">My Tasks</h1>
+        <div class="title-row">
+          <h1 id="app-title">My Tasks</h1>
+          <button class="button edit-title" id="edit-title-button" type="button" aria-label="Edit page title">Edit title</button>
+        </div>
         <p class="intro">Answer a question with text or a picture. Your progress stays in this browser, and you can export or load a JSON file whenever you like.</p>
       </div>
       <nav class="toolbar" aria-label="Task file actions">
@@ -311,6 +316,19 @@
         meter.setAttribute('aria-valuenow', String(percentage));
         fill.style.width = `${percentage}%`;
       }
+
+      document.getElementById('edit-title-button').addEventListener('click', () => {
+        const newTitle = window.prompt('Enter a page title (up to 100 characters):', title);
+        if (newTitle === null) return;
+        const trimmedTitle = newTitle.trim();
+        if (!trimmedTitle) {
+          showNotice('Title cannot be empty.', true);
+          return;
+        }
+        setTitle(trimmedTitle);
+        persist();
+        showNotice('Title updated. Use Save JSON to download a copy of your tasks and title.');
+      });
 
       document.getElementById('add-form').addEventListener('submit', event => {
         event.preventDefault();
