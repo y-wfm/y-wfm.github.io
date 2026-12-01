@@ -58,7 +58,8 @@
     .saved-answer { margin: 14px 0 0; padding: 13px 15px; border-radius: 9px; color: #b7edce; background: #20372c; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
     .answer-image { display: block; max-width: 100%; max-height: 420px; margin-top: 14px; border: 1px solid var(--line); border-radius: 10px; object-fit: contain; background: #151a25; }
     .image-input { width: 100%; padding: 10px; border: 1px dashed #68728a; border-radius: 9px; color: var(--ink); background: #151a25; }
-    .task-navigation { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 16px; }
+    .task-navigation { display: flex; align-items: center; justify-content: center; gap: 12px; padding-top: 16px; }
+    .task-navigation:empty { display: none; }
     .task-position { color: var(--muted); font-size: .9rem; }
     .add-task { margin-top: 22px; padding-top: 22px; border-top: 1px solid var(--line); }
     .add-task h3 { margin: 0 0 13px; font-size: 1rem; }
@@ -100,31 +101,18 @@
   <main class="shell">
     <header>
       <div>
-        <div class="title-row">
-          <h1 id="app-title">My Tasks</h1>
-        </div>
+        <div class="title-row"><h1 id="app-title">My Tasks</h1></div>
         <p class="intro">Answer a question with text or a picture. Your progress stays in this browser, and you can export or load a JSON file whenever you like.</p>
       </div>
       <nav class="toolbar" aria-label="Task actions">
         <button class="button icon-button" id="config-button" type="button" aria-label="Open global configuration" title="Global configuration">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="3"></circle>
-            <path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-1.42 1.42-.06-.06a1.7 1.7 0 0 0-1.88-.34 1.7 1.7 0 0 0-1.03 1.56V20h-2v-.48a1.7 1.7 0 0 0-1.03-1.56 1.7 1.7 0 0 0-1.88.34l-.06.06-1.42-1.42.06-.06A1.7 1.7 0 0 0 9.32 15a1.7 1.7 0 0 0-1.56-1.03H7.28v-2h.48A1.7 1.7 0 0 0 9.32 10.94a1.7 1.7 0 0 0-.34-1.88l-.06-.06 1.42-1.42.06.06A1.7 1.7 0 0 0 12.28 7a1.7 1.7 0 0 0 1.03-1.56V5h2v.48A1.7 1.7 0 0 0 16.34 7a1.7 1.7 0 0 0 1.88-.34l.06-.06 1.42 1.42-.06.06A1.7 1.7 0 0 0 19.32 10a1.7 1.7 0 0 0 1.56 1.03h.48v2h-.48A1.7 1.7 0 0 0 19.4 15Z"></path>
-          </svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-1.42 1.42-.06-.06a1.7 1.7 0 0 0-1.88-.34 1.7 1.7 0 0 0-1.03 1.56V20h-2v-.48a1.7 1.7 0 0 0-1.03-1.56 1.7 1.7 0 0 0-1.88.34l-.06.06-1.42-1.42.06-.06A1.7 1.7 0 0 0 9.32 15a1.7 1.7 0 0 0-1.56-1.03H7.28v-2h.48A1.7 1.7 0 0 0 9.32 10.94a1.7 1.7 0 0 0-.34-1.88l-.06-.06 1.42-1.42.06.06A1.7 1.7 0 0 0 12.28 7a1.7 1.7 0 0 0 1.03-1.56V5h2v.48A1.7 1.7 0 0 0 16.34 7a1.7 1.7 0 0 0 1.88-.34l.06-.06 1.42 1.42-.06.06A1.7 1.7 0 0 0 19.32 10a1.7 1.7 0 0 0 1.56 1.03h.48v2h-.48A1.7 1.7 0 0 0 19.4 15Z"></path></svg>
         </button>
         <button class="button icon-button" id="load-button" type="button" aria-label="Load JSON file" title="Load JSON">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 3v12"></path>
-            <path d="m7 10 5 5 5-5"></path>
-            <path d="M5 21h14"></path>
-          </svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M5 21h14"></path></svg>
         </button>
         <button class="button primary icon-button" id="save-button" type="button" aria-label="Save JSON file" title="Save JSON">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 21V9"></path>
-            <path d="m7 14 5-5 5 5"></path>
-            <path d="M5 3h14"></path>
-          </svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V9"></path><path d="m7 14 5-5 5 5"></path><path d="M5 3h14"></path></svg>
         </button>
         <input class="sr-only" id="file-input" type="file" accept=".json,application/json" aria-label="Choose a task JSON file">
       </nav>
@@ -132,10 +120,7 @@
 
     <section class="panel" aria-labelledby="tasks-heading">
       <div class="stats">
-        <div>
-          <h2 id="tasks-heading">Your tasks</h2>
-          <div class="count" id="progress-count" aria-live="polite">0 of 0 completed</div>
-        </div>
+        <div><h2 id="tasks-heading">Your tasks</h2><div class="count" id="progress-count" aria-live="polite">0 of 0 completed</div></div>
         <div class="meter" role="progressbar" aria-label="Task completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-meter"><span id="progress-fill"></span></div>
       </div>
       <div class="tasks" id="task-list"></div>
@@ -150,10 +135,7 @@
           <label class="sr-only" for="new-question">Task text</label>
           <input id="new-question" name="question" maxlength="500" placeholder="What would you like to answer or upload?" required>
           <label class="sr-only" for="new-type">Task type</label>
-          <select id="new-type" name="type">
-            <option value="question">Question</option>
-            <option value="picture">Picture</option>
-          </select>
+          <select id="new-type" name="type"><option value="question">Question</option><option value="picture">Picture</option></select>
           <button class="button primary" type="submit">Add task</button>
         </div>
       </form>
@@ -163,26 +145,13 @@
 
   <dialog id="settings-dialog" aria-labelledby="settings-heading">
     <form id="settings-form">
-      <div class="settings-header">
-        <h2 id="settings-heading">Global configuration</h2>
-        <button class="button" id="close-settings" type="button" aria-label="Close settings">✕</button>
-      </div>
-      <div class="settings-field">
-        <label for="settings-title">Page title</label>
-        <input id="settings-title" name="title" maxlength="100" required>
-      </div>
+      <div class="settings-header"><h2 id="settings-heading">Global configuration</h2><button class="button" id="close-settings" type="button" aria-label="Close settings">✕</button></div>
+      <div class="settings-field"><label for="settings-title">Page title</label><input id="settings-title" name="title" maxlength="100" required></div>
       <div class="settings-field">
         <label for="display-mode">Task display</label>
-        <select id="display-mode" name="displayMode">
-          <option value="all">Show all tasks</option>
-          <option value="one">Show one task at a time</option>
-          <option value="undone">Show only undone tasks, one at a time</option>
-        </select>
+        <select id="display-mode" name="displayMode"><option value="all">Show all tasks</option><option value="one">Show one task at a time</option><option value="undone">Show only undone tasks, one at a time</option></select>
       </div>
-      <div class="dialog-actions">
-        <button class="button" id="cancel-settings" type="button">Cancel</button>
-        <button class="button primary" type="submit">Save settings</button>
-      </div>
+      <div class="dialog-actions"><button class="button" id="cancel-settings" type="button">Cancel</button><button class="button primary" type="submit">Save settings</button></div>
     </form>
   </dialog>
 
@@ -205,9 +174,7 @@
       let tasks = [];
 
       function makeId() {
-        return globalThis.crypto && typeof crypto.randomUUID === 'function'
-          ? crypto.randomUUID()
-          : `${Date.now()}-${Math.random().toString(16).slice(2)}`;
+        return globalThis.crypto && typeof crypto.randomUUID === 'function' ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(16).slice(2)}`;
       }
 
       function normalizeTitle(value) {
@@ -229,13 +196,7 @@
           const question = typeof task.question === 'string' ? task.question : (typeof task.title === 'string' ? task.title : '');
           if (!question.trim()) throw new Error(`Task ${index + 1} needs a question or prompt.`);
           const answer = typeof task.answer === 'string' ? task.answer : '';
-          return {
-            id: typeof task.id === 'string' && task.id ? task.id : makeId(),
-            type,
-            question,
-            answer,
-            completed: typeof task.completed === 'boolean' ? task.completed : Boolean(answer)
-          };
+          return { id: typeof task.id === 'string' && task.id ? task.id : makeId(), type, question, answer, completed: typeof task.completed === 'boolean' ? task.completed : Boolean(answer) };
         });
       }
 
@@ -263,11 +224,8 @@
         });
       }
 
-      function nextUndoneTaskIndex(startAt = 0) {
-        for (let index = Math.max(0, startAt); index < tasks.length; index++) {
-          if (!tasks[index].completed) return index;
-        }
-        return -1;
+      function firstUndoneTaskIndex() {
+        return tasks.findIndex(task => !task.completed);
       }
 
       function createTaskCard(task) {
@@ -334,6 +292,7 @@
           row.append(hint, submit);
           form.append(row);
           form.addEventListener('submit', async event => {
+            event.preventEvent?.();
             event.preventDefault();
             submit.disabled = true;
             try {
@@ -352,7 +311,7 @@
               if (!current) return;
               current.answer = answerValue;
               current.completed = true;
-              if (displayMode === 'undone') currentTaskIndex = nextUndoneTaskIndex(currentTaskIndex + 1);
+              if (displayMode === 'undone') currentTaskIndex = firstUndoneTaskIndex();
               persist();
               render();
               showNotice(task.type === 'picture' ? 'Picture saved. Nice work!' : 'Answer saved. Nice work!');
@@ -369,8 +328,6 @@
       function render() {
         list.replaceChildren();
         const position = document.getElementById('task-position');
-        const previousButton = document.getElementById('previous-task');
-        const nextButton = document.getElementById('next-task');
         if (!tasks.length) {
           const empty = document.createElement('div');
           empty.className = 'empty';
@@ -382,11 +339,9 @@
           list.append(empty);
           taskNavigation.hidden = true;
         } else if (displayMode === 'undone') {
-          let activeIndex = nextUndoneTaskIndex(currentTaskIndex);
-          if (activeIndex === -1) activeIndex = nextUndoneTaskIndex();
-          currentTaskIndex = activeIndex === -1 ? tasks.length : activeIndex;
-          previousButton.hidden = true;
-          nextButton.hidden = true;
+          const activeIndex = firstUndoneTaskIndex();
+          currentTaskIndex = activeIndex;
+          taskNavigation.hidden = true;
           if (activeIndex === -1) {
             const empty = document.createElement('div');
             empty.className = 'empty';
@@ -396,28 +351,20 @@
             message.textContent = 'There are no undone tasks left.';
             empty.append(strong, message);
             list.append(empty);
-            position.textContent = '0 tasks remaining';
           } else {
             list.append(createTaskCard(tasks[activeIndex]));
-            const remaining = tasks.filter(task => !task.completed).length;
-            const number = tasks.slice(0, activeIndex + 1).filter(task => !task.completed).length;
-            position.textContent = `Task ${number} of ${remaining} remaining`;
           }
+          position.textContent = '';
+        } else if (displayMode === 'one') {
+          currentTaskIndex = Math.max(0, Math.min(currentTaskIndex, tasks.length - 1));
+          list.append(createTaskCard(tasks[currentTaskIndex]));
           taskNavigation.hidden = false;
+          position.textContent = `Task ${currentTaskIndex + 1} of ${tasks.length}`;
+          document.getElementById('previous-task').disabled = currentTaskIndex === 0;
+          document.getElementById('next-task').disabled = currentTaskIndex === tasks.length - 1;
         } else {
-          previousButton.hidden = false;
-          nextButton.hidden = false;
-          if (displayMode === 'one') {
-            currentTaskIndex = Math.max(0, Math.min(currentTaskIndex, tasks.length - 1));
-            list.append(createTaskCard(tasks[currentTaskIndex]));
-            taskNavigation.hidden = false;
-            position.textContent = `Task ${currentTaskIndex + 1} of ${tasks.length}`;
-            previousButton.disabled = currentTaskIndex === 0;
-            nextButton.disabled = currentTaskIndex === tasks.length - 1;
-          } else {
-            tasks.forEach(task => list.append(createTaskCard(task)));
-            taskNavigation.hidden = true;
-          }
+          tasks.forEach(task => list.append(createTaskCard(task)));
+          taskNavigation.hidden = true;
         }
         const completed = tasks.filter(task => task.completed).length;
         const percentage = tasks.length ? Math.round(completed / tasks.length * 100) : 0;
@@ -443,11 +390,8 @@
         }
         document.getElementById('settings-title').setCustomValidity('');
         setTitle(newTitle);
-        const newDisplayMode = document.getElementById('display-mode').value;
-        if (newDisplayMode !== displayMode && newDisplayMode === 'undone') {
-          currentTaskIndex = nextUndoneTaskIndex();
-        }
-        displayMode = newDisplayMode;
+        displayMode = document.getElementById('display-mode').value;
+        currentTaskIndex = displayMode === 'undone' ? firstUndoneTaskIndex() : currentTaskIndex;
         persist();
         render();
         settingsDialog.close();
@@ -456,12 +400,10 @@
 
       document.getElementById('close-settings').addEventListener('click', () => settingsDialog.close());
       document.getElementById('cancel-settings').addEventListener('click', () => settingsDialog.close());
-      settingsDialog.addEventListener('click', event => {
-        if (event.target === settingsDialog) settingsDialog.close();
-      });
+      settingsDialog.addEventListener('click', event => { if (event.target === settingsDialog) settingsDialog.close(); });
 
       document.getElementById('previous-task').addEventListener('click', () => {
-        if (currentTaskIndex > 0) {
+        if (displayMode === 'one' && currentTaskIndex > 0) {
           currentTaskIndex--;
           persist();
           render();
@@ -469,7 +411,7 @@
       });
 
       document.getElementById('next-task').addEventListener('click', () => {
-        if (currentTaskIndex < tasks.length - 1) {
+        if (displayMode === 'one' && currentTaskIndex < tasks.length - 1) {
           currentTaskIndex++;
           persist();
           render();
@@ -483,7 +425,8 @@
         const question = input.value.trim();
         if (!question) return;
         tasks.push({ id: makeId(), type, question, answer: '', completed: false });
-        if (displayMode === 'one' || displayMode === 'undone') currentTaskIndex = tasks.length - 1;
+        if (displayMode === 'one') currentTaskIndex = tasks.length - 1;
+        if (displayMode === 'undone') currentTaskIndex = firstUndoneTaskIndex();
         input.value = '';
         persist();
         render();
@@ -511,9 +454,8 @@
         if (!file) return;
         try {
           const parsed = JSON.parse(await file.text());
-          const incoming = normalizeTasks(parsed && parsed.tasks);
-          tasks = incoming;
-          currentTaskIndex = 0;
+          tasks = normalizeTasks(parsed && parsed.tasks);
+          currentTaskIndex = displayMode === 'undone' ? firstUndoneTaskIndex() : 0;
           setTitle(parsed && parsed.title);
           persist();
           render();
@@ -532,7 +474,7 @@
           tasks = normalizeTasks(savedState.tasks);
           setTitle(savedState.title);
           displayMode = ['all', 'one', 'undone'].includes(savedState.displayMode) ? savedState.displayMode : 'all';
-          currentTaskIndex = Number.isInteger(savedState.currentTaskIndex) ? savedState.currentTaskIndex : 0;
+          currentTaskIndex = displayMode === 'undone' ? firstUndoneTaskIndex() : (Number.isInteger(savedState.currentTaskIndex) ? savedState.currentTaskIndex : 0);
         }
       } catch (error) {
         tasks = [];
