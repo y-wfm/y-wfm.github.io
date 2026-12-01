@@ -22,7 +22,7 @@
     }
     * { box-sizing: border-box; }
     body { margin: 0; min-height: 100vh; color: var(--ink); background: var(--canvas); }
-    button, input, textarea { font: inherit; }
+    button, input, textarea, select { font: inherit; }
     button { cursor: pointer; }
     .shell { width: min(940px, calc(100% - 32px)); margin: 0 auto; padding: 48px 0 72px; }
     header { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; margin-bottom: 30px; }
@@ -34,7 +34,7 @@
     .button:hover { transform: translateY(-1px); border-color: #b7bfd0; }
     .button.primary { border-color: var(--accent); color: #fff; background: var(--accent); }
     .button.primary:hover { background: var(--accent-dark); }
-    .button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid rgb(85 72 217 / 28%); outline-offset: 2px; }
+    .button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 3px solid rgb(85 72 217 / 28%); outline-offset: 2px; }
     .panel { padding: 24px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); box-shadow: var(--shadow); }
     .stats { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
     .stats h2 { margin: 0; font-size: 1.15rem; }
@@ -53,10 +53,14 @@
     .answer-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
     .answer-hint { color: var(--muted); font-size: .8rem; }
     .saved-answer { margin: 14px 0 0; padding: 13px 15px; border-radius: 9px; color: #285d43; background: #edf8f1; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .answer-image { display: block; max-width: 100%; max-height: 420px; margin-top: 14px; border: 1px solid var(--line); border-radius: 10px; object-fit: contain; background: #f7f8fb; }
+    .image-input { width: 100%; padding: 10px; border: 1px dashed #b7bfd0; border-radius: 9px; background: #fafbfe; }
     .add-task { margin-top: 22px; padding-top: 22px; border-top: 1px solid var(--line); }
     .add-task h3 { margin: 0 0 13px; font-size: 1rem; }
     .add-row { display: flex; gap: 10px; }
-    .add-row input { flex: 1; min-width: 0; min-height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 9px; }
+    .add-row input, .add-row select { min-height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 9px; background: #fff; }
+    .add-row input { flex: 1; min-width: 0; }
+    .add-row select { min-width: 140px; }
     .empty { padding: 36px 16px; color: var(--muted); text-align: center; }
     .empty strong { display: block; margin-bottom: 5px; color: var(--ink); }
     .notice { min-height: 1.3em; margin: 12px 0 0; color: var(--muted); font-size: .85rem; }
@@ -85,7 +89,7 @@
       <div>
         <p class="eyebrow">A little progress, every day</p>
         <h1>My Tasks</h1>
-        <p class="intro">Answer a question to complete it. Your progress stays in this browser, and you can export or load a JSON file whenever you like.</p>
+        <p class="intro">Answer a question with text or a picture. Your progress stays in this browser, and you can export or load a JSON file whenever you like.</p>
       </div>
       <nav class="toolbar" aria-label="Task file actions">
         <button class="button" id="load-button" type="button">Load JSON</button>
@@ -97,18 +101,23 @@
     <section class="panel" aria-labelledby="tasks-heading">
       <div class="stats">
         <div>
-          <h2 id="tasks-heading">Your questions</h2>
+          <h2 id="tasks-heading">Your tasks</h2>
           <div class="count" id="progress-count" aria-live="polite">0 of 0 completed</div>
         </div>
         <div class="meter" role="progressbar" aria-label="Task completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-meter"><span id="progress-fill"></span></div>
       </div>
       <div class="tasks" id="task-list"></div>
       <form class="add-task" id="add-form">
-        <h3>Add a question</h3>
+        <h3>Add a task</h3>
         <div class="add-row">
-          <label class="sr-only" for="new-question">Question text</label>
-          <input id="new-question" name="question" maxlength="500" placeholder="What would you like to answer?" required>
-          <button class="button primary" type="submit">Add question</button>
+          <label class="sr-only" for="new-question">Task text</label>
+          <input id="new-question" name="question" maxlength="500" placeholder="What would you like to answer or upload?" required>
+          <label class="sr-only" for="new-type">Task type</label>
+          <select id="new-type" name="type">
+            <option value="question">Question</option>
+            <option value="picture">Picture</option>
+          </select>
+          <button class="button primary" type="submit">Add task</button>
         </div>
       </form>
       <p class="notice" id="notice" role="status" aria-live="polite"></p>
@@ -137,15 +146,17 @@
         if (!Array.isArray(value)) throw new Error('The JSON file must contain a "tasks" array.');
         return value.map((task, index) => {
           if (!task || typeof task !== 'object' || Array.isArray(task)) throw new Error(`Task ${index + 1} must be an object.`);
-          const type = typeof task.type === 'string' && task.type.trim() ? task.type.trim() : 'question';
+          const requestedType = typeof task.type === 'string' ? task.type.trim() : 'question';
+          const type = ['question', 'picture'].includes(requestedType) ? requestedType : 'question';
           const question = typeof task.question === 'string' ? task.question : (typeof task.title === 'string' ? task.title : '');
-          if (!question.trim()) throw new Error(`Task ${index + 1} needs a question.`);
+          if (!question.trim()) throw new Error(`Task ${index + 1} needs a question or prompt.`);
+          const answer = typeof task.answer === 'string' ? task.answer : '';
           return {
             id: typeof task.id === 'string' && task.id ? task.id : makeId(),
             type,
             question,
-            answer: typeof task.answer === 'string' ? task.answer : '',
-            completed: typeof task.completed === 'boolean' ? task.completed : Boolean(task.answer)
+            answer,
+            completed: typeof task.completed === 'boolean' ? task.completed : Boolean(answer)
           };
         });
       }
@@ -153,14 +164,25 @@
       function persist() {
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify({ version: 1, tasks }));
+          return true;
         } catch (error) {
-          showNotice('Could not save in this browser. You can still download a JSON backup.', true);
+          showNotice('Could not save in this browser because the data is too large. Use Save JSON to keep a backup.', true);
+          return false;
         }
       }
 
       function showNotice(message, isError = false) {
         notice.textContent = message;
         notice.classList.toggle('error', isError);
+      }
+
+      function readAsDataUrl(file) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result);
+          reader.onerror = () => reject(new Error('The picture could not be read.'));
+          reader.readAsDataURL(file);
+        });
       }
 
       function createTaskCard(task) {
@@ -178,41 +200,81 @@
         article.append(top);
 
         if (task.completed) {
-          const answer = document.createElement('p');
-          answer.className = 'saved-answer';
-          answer.textContent = task.answer;
-          answer.setAttribute('aria-label', `Answer: ${task.answer}`);
-          article.append(answer);
+          if (task.type === 'picture') {
+            const image = document.createElement('img');
+            image.className = 'answer-image';
+            image.src = task.answer;
+            image.alt = `Answer picture for: ${task.question}`;
+            article.append(image);
+          } else {
+            const answer = document.createElement('p');
+            answer.className = 'saved-answer';
+            answer.textContent = task.answer;
+            answer.setAttribute('aria-label', `Answer: ${task.answer}`);
+            article.append(answer);
+          }
         } else {
           const form = document.createElement('form');
           form.className = 'answer-form';
-          const area = document.createElement('textarea');
-          area.maxLength = 5000;
-          area.required = true;
-          area.placeholder = 'Write your answer here…';
-          area.setAttribute('aria-label', `Answer to: ${task.question}`);
           const row = document.createElement('div');
           row.className = 'answer-row';
           const hint = document.createElement('span');
           hint.className = 'answer-hint';
-          hint.textContent = 'Your answer completes this task.';
           const submit = document.createElement('button');
           submit.className = 'button primary';
           submit.type = 'submit';
-          submit.textContent = 'Complete task';
+
+          let answerControl;
+          if (task.type === 'picture') {
+            answerControl = document.createElement('input');
+            answerControl.className = 'image-input';
+            answerControl.type = 'file';
+            answerControl.accept = 'image/*';
+            answerControl.required = true;
+            answerControl.setAttribute('aria-label', `Upload an answer picture for: ${task.question}`);
+            hint.textContent = 'Choose an image from this computer.';
+            submit.textContent = 'Complete with picture';
+            form.append(answerControl);
+          } else {
+            answerControl = document.createElement('textarea');
+            answerControl.maxLength = 5000;
+            answerControl.required = true;
+            answerControl.placeholder = 'Write your answer here…';
+            answerControl.setAttribute('aria-label', `Answer to: ${task.question}`);
+            hint.textContent = 'Your answer completes this task.';
+            submit.textContent = 'Complete task';
+            form.append(answerControl);
+          }
+
           row.append(hint, submit);
-          form.append(area, row);
-          form.addEventListener('submit', event => {
+          form.append(row);
+          form.addEventListener('submit', async event => {
+            event.preventEvent && event.preventEvent();
             event.preventDefault();
-            const answerText = area.value.trim();
-            if (!answerText) return;
-            const current = tasks.find(item => item.id === task.id);
-            if (!current) return;
-            current.answer = answerText;
-            current.completed = true;
-            persist();
-            render();
-            showNotice('Answer saved. Nice work!');
+            submit.disabled = true;
+            try {
+              let answerValue;
+              if (task.type === 'picture') {
+                const picture = answerControl.files && answerControl.files[0];
+                if (!picture) return;
+                if (!picture.type.startsWith('image/')) throw new Error('Please choose an image file.');
+                if (picture.size > 5 * 1024 * 1024) throw new Error('Please choose an image smaller than 5 MB.');
+                answerValue = await readAsDataUrl(picture);
+              } else {
+                answerValue = answerControl.value.trim();
+                if (!answerValue) return;
+              }
+              const current = tasks.find(item => item.id === task.id);
+              if (!current) return;
+              current.answer = answerValue;
+              current.completed = true;
+              persist();
+              render();
+              showNotice(task.type === 'picture' ? 'Picture saved. Nice work!' : 'Answer saved. Nice work!');
+            } catch (error) {
+              showNotice(error.message || 'The answer could not be saved.', true);
+              submit.disabled = false;
+            }
           });
           article.append(form);
         }
@@ -225,9 +287,9 @@
           const empty = document.createElement('div');
           empty.className = 'empty';
           const strong = document.createElement('strong');
-          strong.textContent = 'No questions yet';
+          strong.textContent = 'No tasks yet';
           const message = document.createElement('span');
-          message.textContent = 'Add a question above, or load a task list from a JSON file.';
+          message.textContent = 'Add a task above, or load a task list from a JSON file.';
           empty.append(strong, message);
           list.append(empty);
         } else {
@@ -243,13 +305,14 @@
       document.getElementById('add-form').addEventListener('submit', event => {
         event.preventDefault();
         const input = document.getElementById('new-question');
+        const type = document.getElementById('new-type').value;
         const question = input.value.trim();
         if (!question) return;
-        tasks.push({ id: makeId(), type: 'question', question, answer: '', completed: false });
+        tasks.push({ id: makeId(), type, question, answer: '', completed: false });
         input.value = '';
         persist();
         render();
-        showNotice('Question added.');
+        showNotice(`${type === 'picture' ? 'Picture' : 'Question'} task added.`);
         input.focus();
       });
 
