@@ -59,6 +59,7 @@
     .answer-image { display: block; max-width: 100%; max-height: 420px; margin-top: 14px; border: 1px solid var(--line); border-radius: 10px; object-fit: contain; background: #151a25; }
     .image-input { width: 100%; padding: 10px; border: 1px dashed #68728a; border-radius: 9px; color: var(--ink); background: #151a25; }
     .task-navigation { display: flex; align-items: center; justify-content: center; gap: 12px; padding-top: 16px; }
+    .task-navigation[hidden] { display: none; }
     .task-navigation:empty { display: none; }
     .task-position { color: var(--muted); font-size: .9rem; }
     .add-task { margin-top: 22px; padding-top: 22px; border-top: 1px solid var(--line); }
@@ -266,7 +267,6 @@
           const submit = document.createElement('button');
           submit.className = 'button primary';
           submit.type = 'submit';
-
           let answerControl;
           if (task.type === 'picture') {
             answerControl = document.createElement('input');
@@ -288,11 +288,9 @@
             submit.textContent = 'Complete task';
             form.append(answerControl);
           }
-
           row.append(hint, submit);
           form.append(row);
           form.addEventListener('submit', async event => {
-            event.preventEvent?.();
             event.preventDefault();
             submit.disabled = true;
             try {
