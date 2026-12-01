@@ -1,5 +1,6 @@
 {
   "version": 1,
+  "title": "My Tasks",
   "tasks": [
     {
       "id": "welcome-question",

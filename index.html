@@ -3,21 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f6f7fb">
+  <meta name="theme-color" content="#10131c">
   <meta name="description" content="A simple task list you can complete and save as a JSON file.">
   <title>My Tasks</title>
   <style>
     :root {
-      color-scheme: light;
-      --ink: #172033;
-      --muted: #647087;
-      --line: #e2e7f0;
-      --surface: #fff;
-      --canvas: #f6f7fb;
-      --accent: #5548d9;
-      --accent-dark: #4338b8;
-      --success: #18794e;
-      --shadow: 0 16px 42px rgb(31 42 68 / 8%);
+      color-scheme: dark;
+      --ink: #edf0f8;
+      --muted: #a0a9bd;
+      --line: #343b4d;
+      --surface: #1c2230;
+      --canvas: #10131c;
+      --accent: #9c91ff;
+      --accent-dark: #8275ef;
+      --success: #70d7a2;
+      --shadow: 0 16px 42px rgb(0 0 0 / 24%);
       font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
     * { box-sizing: border-box; }
@@ -26,45 +26,45 @@
     button { cursor: pointer; }
     .shell { width: min(940px, calc(100% - 32px)); margin: 0 auto; padding: 48px 0 72px; }
     header { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; margin-bottom: 30px; }
-    .eyebrow { margin: 0 0 8px; color: var(--accent); font-size: .75rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
     h1 { margin: 0; font-size: clamp(2rem, 5vw, 3rem); letter-spacing: -.045em; }
     .intro { max-width: 520px; margin: 10px 0 0; color: var(--muted); line-height: 1.6; }
     .toolbar { display: flex; flex-wrap: wrap; gap: 10px; }
     .button { display: inline-flex; min-height: 42px; align-items: center; justify-content: center; gap: 8px; padding: 0 15px; border: 1px solid var(--line); border-radius: 10px; color: var(--ink); background: var(--surface); font-weight: 700; text-decoration: none; transition: transform .15s, border-color .15s, background .15s; }
-    .button:hover { transform: translateY(-1px); border-color: #b7bfd0; }
-    .button.primary { border-color: var(--accent); color: #fff; background: var(--accent); }
+    .button:hover { transform: translateY(-1px); border-color: #68728a; }
+    .button.primary { border-color: var(--accent); color: #17142e; background: var(--accent); }
     .button.primary:hover { background: var(--accent-dark); }
-    .button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 3px solid rgb(85 72 217 / 28%); outline-offset: 2px; }
+    .button:disabled { cursor: wait; opacity: .7; }
+    .button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 3px solid rgb(156 145 255 / 35%); outline-offset: 2px; }
     .panel { padding: 24px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); box-shadow: var(--shadow); }
     .stats { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
     .stats h2 { margin: 0; font-size: 1.15rem; }
     .count { color: var(--muted); font-size: .9rem; }
-    .meter { width: 140px; height: 8px; overflow: hidden; border-radius: 99px; background: #edf0f6; }
+    .meter { width: 140px; height: 8px; overflow: hidden; border-radius: 99px; background: #303748; }
     .meter span { display: block; width: 0; height: 100%; border-radius: inherit; background: var(--accent); transition: width .2s; }
     .tasks { display: grid; gap: 14px; padding-top: 20px; }
-    .task { padding: 19px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
-    .task.done { border-color: #c9e8d8; background: #fbfefc; }
+    .task { padding: 19px; border: 1px solid var(--line); border-radius: 12px; background: #202737; }
+    .task.done { border-color: #35654d; background: #1b2b26; }
     .task-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
     .task-title { margin: 0; font-size: 1.04rem; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
-    .badge { flex: 0 0 auto; padding: 5px 9px; border-radius: 999px; color: var(--muted); background: #f0f2f7; font-size: .72rem; font-weight: 800; text-transform: capitalize; }
-    .done .badge { color: var(--success); background: #e7f6ed; }
+    .badge { flex: 0 0 auto; padding: 5px 9px; border-radius: 999px; color: var(--muted); background: #303748; font-size: .72rem; font-weight: 800; text-transform: capitalize; }
+    .done .badge { color: var(--success); background: #244535; }
     .answer-form { display: grid; gap: 10px; margin-top: 16px; }
-    textarea { width: 100%; min-height: 84px; resize: vertical; padding: 12px; border: 1px solid var(--line); border-radius: 9px; color: var(--ink); background: #fff; line-height: 1.5; }
+    textarea { width: 100%; min-height: 84px; resize: vertical; padding: 12px; border: 1px solid var(--line); border-radius: 9px; color: var(--ink); background: #151a25; line-height: 1.5; }
     .answer-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
     .answer-hint { color: var(--muted); font-size: .8rem; }
-    .saved-answer { margin: 14px 0 0; padding: 13px 15px; border-radius: 9px; color: #285d43; background: #edf8f1; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
-    .answer-image { display: block; max-width: 100%; max-height: 420px; margin-top: 14px; border: 1px solid var(--line); border-radius: 10px; object-fit: contain; background: #f7f8fb; }
-    .image-input { width: 100%; padding: 10px; border: 1px dashed #b7bfd0; border-radius: 9px; background: #fafbfe; }
+    .saved-answer { margin: 14px 0 0; padding: 13px 15px; border-radius: 9px; color: #b7edce; background: #20372c; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .answer-image { display: block; max-width: 100%; max-height: 420px; margin-top: 14px; border: 1px solid var(--line); border-radius: 10px; object-fit: contain; background: #151a25; }
+    .image-input { width: 100%; padding: 10px; border: 1px dashed #68728a; border-radius: 9px; color: var(--ink); background: #151a25; }
     .add-task { margin-top: 22px; padding-top: 22px; border-top: 1px solid var(--line); }
     .add-task h3 { margin: 0 0 13px; font-size: 1rem; }
     .add-row { display: flex; gap: 10px; }
-    .add-row input, .add-row select { min-height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 9px; background: #fff; }
+    .add-row input, .add-row select { min-height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 9px; color: var(--ink); background: #151a25; }
     .add-row input { flex: 1; min-width: 0; }
     .add-row select { min-width: 140px; }
     .empty { padding: 36px 16px; color: var(--muted); text-align: center; }
     .empty strong { display: block; margin-bottom: 5px; color: var(--ink); }
     .notice { min-height: 1.3em; margin: 12px 0 0; color: var(--muted); font-size: .85rem; }
-    .notice.error { color: #b42318; }
+    .notice.error { color: #ff9188; }
     .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; clip-path: inset(50%); }
     @media (max-width: 680px) {
       .shell { padding-top: 30px; }
@@ -87,8 +87,7 @@
   <main class="shell">
     <header>
       <div>
-        <p class="eyebrow">A little progress, every day</p>
-        <h1>My Tasks</h1>
+        <h1 id="app-title">My Tasks</h1>
         <p class="intro">Answer a question with text or a picture. Your progress stays in this browser, and you can export or load a JSON file whenever you like.</p>
       </div>
       <nav class="toolbar" aria-label="Task file actions">
@@ -128,18 +127,30 @@
     (() => {
       'use strict';
       const STORAGE_KEY = 'y-wfm-task-homepage-v1';
+      const DEFAULT_TITLE = 'My Tasks';
       const list = document.getElementById('task-list');
       const count = document.getElementById('progress-count');
       const meter = document.getElementById('progress-meter');
       const fill = document.getElementById('progress-fill');
       const notice = document.getElementById('notice');
       const fileInput = document.getElementById('file-input');
+      let title = DEFAULT_TITLE;
       let tasks = [];
 
       function makeId() {
         return globalThis.crypto && typeof crypto.randomUUID === 'function'
           ? crypto.randomUUID()
           : `${Date.now()}-${Math.random().toString(16).slice(2)}`;
+      }
+
+      function normalizeTitle(value) {
+        return typeof value === 'string' && value.trim() ? value.trim().slice(0, 100) : DEFAULT_TITLE;
+      }
+
+      function setTitle(value) {
+        title = normalizeTitle(value);
+        document.getElementById('app-title').textContent = title;
+        document.title = title;
       }
 
       function normalizeTasks(value) {
@@ -163,7 +174,7 @@
 
       function persist() {
         try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify({ version: 1, tasks }));
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({ version: 1, title, tasks }));
           return true;
         } catch (error) {
           showNotice('Could not save in this browser because the data is too large. Use Save JSON to keep a backup.', true);
@@ -190,13 +201,13 @@
         article.className = `task${task.completed ? ' done' : ''}`;
         const top = document.createElement('div');
         top.className = 'task-top';
-        const title = document.createElement('h3');
-        title.className = 'task-title';
-        title.textContent = task.question;
+        const taskTitle = document.createElement('h3');
+        taskTitle.className = 'task-title';
+        taskTitle.textContent = task.question;
         const badge = document.createElement('span');
         badge.className = 'badge';
         badge.textContent = task.completed ? 'Completed' : task.type;
-        top.append(title, badge);
+        top.append(taskTitle, badge);
         article.append(top);
 
         if (task.completed) {
@@ -249,7 +260,6 @@
           row.append(hint, submit);
           form.append(row);
           form.addEventListener('submit', async event => {
-            event.preventEvent && event.preventEvent();
             event.preventDefault();
             submit.disabled = true;
             try {
@@ -317,7 +327,7 @@
       });
 
       document.getElementById('save-button').addEventListener('click', () => {
-        const data = JSON.stringify({ version: 1, tasks }, null, 2);
+        const data = JSON.stringify({ version: 1, title, tasks }, null, 2);
         const blob = new Blob([data], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
         const link = document.createElement('a');
@@ -338,6 +348,7 @@
           const parsed = JSON.parse(await file.text());
           const incoming = normalizeTasks(parsed && parsed.tasks);
           tasks = incoming;
+          setTitle(parsed && parsed.title);
           persist();
           render();
           showNotice(`Loaded ${tasks.length} task${tasks.length === 1 ? '' : 's'} from ${file.name}.`);
@@ -350,9 +361,14 @@
 
       try {
         const stored = localStorage.getItem(STORAGE_KEY);
-        if (stored) tasks = normalizeTasks(JSON.parse(stored).tasks);
+        if (stored) {
+          const savedState = JSON.parse(stored);
+          tasks = normalizeTasks(savedState.tasks);
+          setTitle(savedState.title);
+        }
       } catch (error) {
         tasks = [];
+        setTitle(DEFAULT_TITLE);
         showNotice('Saved browser data could not be read. Load a JSON backup to restore your tasks.', true);
       }
       render();
