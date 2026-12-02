@@ -1,27 +1,5 @@
 {
   "version": 1,
   "title": "My Tasks",
-  "tasks": [
-    {
-      "id": "welcome-question",
-      "type": "question",
-      "question": "What is one thing you would like to make progress on today?",
-      "answer": "",
-      "completed": false
-    },
-    {
-      "id": "picture-task",
-      "type": "picture",
-      "question": "Upload a picture that represents today's goal",
-      "answer": "",
-      "completed": false
-    },
-    {
-      "id": "reflection-question",
-      "type": "question",
-      "question": "What is something you learned recently?",
-      "answer": "",
-      "completed": false
-    }
-  ]
+  "tasks": []
 }
